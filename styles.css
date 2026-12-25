@@ -1,0 +1,1005 @@
+/* Exact openmindopenwings.com 5-Color Brand Palette applied to liver.ca Architecture */
+:root {
+  --white: #ffffff;
+  --navy: #061b41;          /* Open Mind Deep Navy */
+  --blue: #6a9aec;          /* Open Mind Cornflower Blue */
+  --blue-lightest: #e6e3e8; /* Open Mind Soft Lavender-Gray */
+  --blue-light: #d2ced6;    /* Hairline border matching lavender-gray */
+  --green: #02a6f2;         /* Open Mind Bright Sky Cyan (replacing lime) */
+  --purple: #f524a5;        /* Open Mind Vibrant Magenta */
+  --pink: #6a9aec;          /* Soft blue left-border accent */
+
+  --font-heavy: 'Alice', Georgia, serif;
+  --font-regular: 'Almarai', system-ui, sans-serif;
+
+  --ease-wipe: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-regular);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--navy);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.is-large-text {
+  font-size: 18.5px;
+}
+
+body.is-high-contrast {
+  filter: contrast(1.22);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heavy);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--navy);
+}
+
+.purple {
+  color: var(--purple);
+}
+
+.tm-container {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Signature liver.ca Upward Wipe Pill Buttons */
+.btn-wipe {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.85rem;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-regular);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.4s var(--ease-wipe);
+}
+
+.btn-wipe span {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-wipe);
+  z-index: 1;
+}
+
+.btn-wipe:hover::before {
+  transform: translateY(0);
+}
+
+.btn-wipe--lime {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-wipe--lime::before {
+  background: var(--navy);
+}
+
+.btn-wipe--lime:hover {
+  color: var(--white);
+}
+
+.btn-wipe--dark {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-wipe--dark::before {
+  background: var(--purple);
+}
+
+.btn-wipe--dark:hover {
+  color: var(--white);
+}
+
+.btn-wipe--reverse {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn-wipe--reverse::before {
+  background: var(--purple);
+}
+
+.btn-wipe--reverse:hover {
+  color: var(--white);
+}
+
+/* Animated Curved SVG Lines */
+.line-svg {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.line-svg path {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+}
+
+.line-svg--header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: auto;
+}
+
+.line-svg--header path {
+  animation: drawStroke 3.4s ease-in-out 0.25s forwards;
+}
+
+.line-svg.is-drawn path {
+  animation: drawStroke 3.2s ease 0.2s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Fixed Header (liver.ca shrink-on-scroll behavior) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 120;
+  padding: 2.25rem clamp(1.5rem, 4vw, 4rem);
+  background: transparent;
+  transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.is-header-scrolled .site-header {
+  background: var(--white);
+  padding-block: 1rem;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.12);
+}
+
+body.is-header-scrolled .line-svg--header {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-logo-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+body.is-header-scrolled .brand-logo-img {
+  width: 40px;
+  height: 40px;
+}
+
+.img-top {
+  object-position: center 18%;
+}
+
+.footer-logo-circle {
+  background: var(--white);
+  padding: 2rem;
+}
+
+.footer-logo-circle img {
+  object-fit: contain;
+}
+
+.brand-wordmark {
+  font-family: var(--font-heavy);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s ease;
+}
+
+body.is-header-scrolled .brand-wordmark {
+  opacity: 0.85;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-pill-phone {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: background 0.3s ease;
+}
+
+.header-pill-phone:hover {
+  background: var(--purple);
+}
+
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-regular);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 26px;
+}
+
+.burger span {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 4px;
+  transition: transform 0.4s var(--ease-bounce), opacity 0.25s ease;
+}
+
+.menu-trigger.is-open .burger span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.menu-trigger.is-open .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-trigger.is-open .burger span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Fullscreen Navy Mega-Nav Drawer */
+.mega-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--navy);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8.5rem clamp(1.5rem, 6vw, 6rem) 3rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mega-nav.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mega-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: auto 0;
+}
+
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.mega-col a {
+  font-family: var(--font-heavy);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--white);
+  transition: color 0.25s ease, transform 0.35s var(--ease-bounce);
+  display: inline-block;
+}
+
+.mega-col--secondary a {
+  color: var(--green);
+}
+
+.mega-col a:hover {
+  color: var(--green);
+  transform: translateX(8px);
+}
+
+.mega-col--secondary a:hover {
+  color: var(--white);
+}
+
+.mega-nav-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* 1. Asymmetric Hero + Overlapping Navy Announcement Block */
+.home-hero {
+  padding-top: clamp(7.5rem, 11vw, 10.5rem);
+  padding-bottom: clamp(4rem, 7vw, 7rem);
+  position: relative;
+}
+
+.hero-container {
+  max-width: 1580px;
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 46% 54%;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 5;
+  padding-top: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 4.5vw, 4.75rem);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+}
+
+.hero-subtext {
+  margin-top: 2rem;
+  padding-left: 1.35rem;
+  border-left: 3px solid var(--pink);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--navy);
+  max-width: 44ch;
+}
+
+.ann-box {
+  margin-top: 3rem;
+  margin-right: -34%;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 42px;
+  padding: clamp(2rem, 3.2vw, 3rem) clamp(2rem, 3.5vw, 3.25rem);
+  position: relative;
+  z-index: 6;
+}
+
+.ann-title {
+  color: var(--white);
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  margin-bottom: 0.85rem;
+}
+
+.ann-copy {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 54ch;
+  margin-bottom: 1.65rem;
+}
+
+/* 3-Shape Geometric Half-Pill Collage */
+.hero-media {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.collage-tall {
+  border-radius: 260px 0 0 260px;
+  overflow: hidden;
+  min-height: 540px;
+}
+
+.collage-stack {
+  display: grid;
+  grid-template-rows: 1.15fr 0.85fr;
+  gap: 1.25rem;
+}
+
+.collage-top {
+  border-radius: 0 220px 220px 0;
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.collage-tile {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 0 200px 200px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 2.25rem;
+  transition: background 0.8s ease;
+}
+
+.collage-tile.is-purple {
+  background: var(--purple);
+}
+
+.tile-mark {
+  font-family: var(--font-heavy);
+  font-size: clamp(2.6rem, 4vw, 3.8rem);
+  line-height: 1;
+  color: var(--green);
+}
+
+.tile-sub {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* 2. Specialties Row + Half-Pill Masks + Scroll-Drawn Lime SVG */
+.specialties-section {
+  position: relative;
+  padding-block: clamp(5.5rem, 9vw, 9rem);
+}
+
+.line-svg--section2 {
+  position: absolute;
+  top: 13.5rem;
+  left: 0;
+  width: 100%;
+  height: 150px;
+}
+
+.section-heading {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2.2rem, 3.8vw, 3.5rem);
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  max-width: 18ch;
+}
+
+.card-links {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mask-frame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+
+.mask-frame img {
+  transition: transform 0.7s var(--ease-out);
+}
+
+.card-link:hover .mask-frame img {
+  transform: scale(1.06);
+}
+
+.mask-bottom { border-radius: 0 0 50% 50%; }
+.mask-right { border-radius: 0 50% 50% 0; }
+.mask-top { border-radius: 50% 50% 0 0; }
+.mask-left { border-radius: 50% 0 0 50%; }
+
+.card-link h3 {
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  margin-bottom: 0.75rem;
+}
+
+.card-link p {
+  font-size: 1rem;
+  margin-bottom: 1.6rem;
+  flex-grow: 1;
+}
+
+/* 3. Full-Bleed Blue Philosophy Band with Overlapping Top Visual */
+.blue-band {
+  background: var(--blue);
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
+  margin-top: 3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.blue-band-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.blue-photo-wrap {
+  position: relative;
+  margin-top: -10.5rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.neon-monogram {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.75rem;
+  font-family: var(--font-heavy);
+  font-size: clamp(4rem, 7vw, 6.5rem);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--green);
+  pointer-events: none;
+}
+
+.blue-band-copy h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  color: var(--navy);
+  margin-bottom: 1.4rem;
+}
+
+.blue-band-copy p {
+  color: var(--white);
+  font-size: 1.12rem;
+  margin-bottom: 1.25rem;
+}
+
+.rates-line {
+  font-size: 0.98rem !important;
+  opacity: 0.92;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 2rem !important;
+}
+
+/* 4. Glider Story Section + Half-Pill Right Mask + Scroll-Drawn Curve */
+.story-section {
+  position: relative;
+  padding-block: clamp(6rem, 11vw, 10rem);
+  overflow: hidden;
+}
+
+.line-svg--section4 {
+  position: absolute;
+  right: 4%;
+  top: 4rem;
+  width: 460px;
+  height: auto;
+}
+
+.story-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.story-copy h2 {
+  font-size: clamp(2.3rem, 4vw, 3.7rem);
+  margin-bottom: 1.75rem;
+}
+
+.story-copy p {
+  margin-bottom: 1.2rem;
+  max-width: 52ch;
+}
+
+.story-copy .btn-wipe {
+  margin-top: 1rem;
+}
+
+.half-pill-right {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0 36rem 36rem 0;
+  overflow: hidden;
+}
+
+/* 5. Insights / Published Articles (Zero Boxes, Clean Hairlines) */
+.insights-section {
+  padding-bottom: clamp(5.5rem, 9vw, 8.5rem);
+}
+
+.insights-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.insights-head h2 {
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+}
+
+.insights-list {
+  border-top: 1px solid var(--blue-light);
+}
+
+.insight-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--blue-light);
+  transition: border-color 0.3s ease, padding-left 0.35s var(--ease-out);
+}
+
+.insight-row:hover {
+  border-bottom-color: var(--purple);
+  padding-left: 0.75rem;
+}
+
+.insight-title {
+  font-family: var(--font-heavy);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  color: var(--navy);
+  transition: color 0.25s ease;
+}
+
+.insight-row:hover .insight-title {
+  color: var(--purple);
+}
+
+.insight-tag {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* 6. Rounded Right-Edge Consultation Card Overlapping Footer (liver.ca newsletter) */
+.consult-wrap {
+  position: relative;
+  z-index: 20;
+  margin-bottom: -5.5rem;
+  padding-right: clamp(1.5rem, 6vw, 6rem);
+}
+
+.consult-card {
+  background: var(--blue-lightest);
+  border-radius: 0 18rem 18rem 0;
+  padding: clamp(3rem, 5.5vw, 5rem) clamp(2rem, 8vw, 8rem) clamp(3rem, 5.5vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+  max-width: 1320px;
+}
+
+.consult-head {
+  max-width: 680px;
+  margin-bottom: 2.25rem;
+}
+
+.consult-head h2 {
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  margin-bottom: 0.85rem;
+}
+
+.consult-form {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.consult-form input,
+.consult-form select {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--blue-light);
+  background: var(--white);
+  font-family: var(--font-regular);
+  font-size: 1rem;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.consult-form input:focus,
+.consult-form select:focus {
+  border-color: var(--purple);
+}
+
+.form-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.form-status {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* 7. Navy Footer with Lime Headings & Blue Left Borders */
+.site-footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: 11rem 0 4.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: 3rem;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.footer-col h4 {
+  color: var(--green);
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  border-left: 2px solid var(--blue);
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-col a {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.96rem;
+  transition: color 0.25s ease;
+}
+
+.footer-col a:hover {
+  color: var(--green);
+}
+
+.footer-circle {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--green);
+  margin-left: auto;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.a11y-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.a11y-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-regular);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.a11y-btn:hover {
+  background: var(--green);
+  color: var(--navy);
+}
+
+.footer-contact-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+  opacity: 0.88;
+}
+
+/* Directional Entrance & Scroll Reveals */
+.hero-anim-left { animation: slideL 1s var(--ease-out) 0.1s both; }
+.hero-anim-right { animation: slideR 1.1s var(--ease-out) 0.2s both; }
+.hero-anim-up { animation: slideU 1s var(--ease-out) 0.32s both; }
+.hero-anim-delay { animation-delay: 0.48s; }
+
+@keyframes slideL { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+@keyframes slideR { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+@keyframes slideU { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.85s var(--ease-out), transform 0.95s var(--ease-out);
+}
+
+.reveal-left { transform: translateX(-42px); }
+.reveal-right { transform: translateX(42px); }
+.reveal-up { transform: translateY(34px); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1120px) {
+  .hero-container,
+  .blue-band-grid,
+  .story-grid,
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .ann-box {
+    margin-right: 0;
+  }
+
+  .card-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blue-photo-wrap {
+    margin-top: 0;
+  }
+
+  .consult-card {
+    border-radius: 36px;
+  }
+
+  .footer-circle {
+    margin-left: 0;
+  }
+
+  .footer-contact-meta {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-pill-phone {
+    display: none;
+  }
+
+  .hero-media,
+  .card-links,
+  .form-grid-2,
+  .footer-columns,
+  .mega-nav-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .collage-tall {
+    min-height: 300px;
+    border-radius: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .line-svg path {
+    stroke-dashoffset: 0 !important;
+  }
+}
